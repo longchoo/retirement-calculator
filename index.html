@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retirement Fund Calculator</title>
+<style>
+:root{color-scheme:light;--ink:#20343d;--muted:#51636a;--teal:#12665e;--pale:#e4f3ef;--paper:#f5f7f6;--line:#d7e1de;--gold:#fff5d8;--goldline:#ab7917}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#203d46;color:white;padding:36px max(20px,calc((100vw - 1180px)/2)) 32px}
+header p{max-width:740px;margin:8px 0 0;color:#e0edeb}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,4vw,46px);line-height:1.12;margin-bottom:8px;letter-spacing:-.035em}
+main{max-width:1220px;margin:auto;padding:24px 20px 44px}.key{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 20px;color:var(--muted);font-size:14px}.dot{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px}.gold{background:#ffe6a4;border:1px solid var(--goldline)}.teal{background:var(--teal)}
+.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:20px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 3px 12px #203d4609;min-width:0}
+h2{font-size:22px;letter-spacing:-.025em;margin-bottom:6px}h3{font-size:17px;margin:20px 0 12px}.intro,.help{color:var(--muted)}.intro{font-size:14px;margin-bottom:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{min-width:0}.wide{grid-column:1/-1}label{display:block;font-size:14px;font-weight:650;margin-bottom:5px}
+input,select,button{font:inherit}input,select{width:100%;min-height:44px;border:1px solid var(--goldline);border-radius:8px;background:var(--gold);color:var(--ink);padding:9px 11px;font-weight:600}
+input:focus,select:focus,button:focus-visible{outline:3px solid #31877e;outline-offset:2px}.help{font-size:12px;line-height:1.45;margin:5px 0 0}
+.result{background:var(--pale);border:1px solid #bddbd3;border-radius:12px;padding:18px;margin-top:14px}.result strong{display:block;font-size:clamp(27px,3.4vw,42px);line-height:1.2;letter-spacing:-.04em;color:var(--teal);overflow-wrap:anywhere}.eyebrow{font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--teal)}
+.breakdown{display:grid;gap:8px;margin:14px 0 0}.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0;font-size:14px}.line b{font-variant-numeric:tabular-nums;text-align:right}
+.section{margin-top:20px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:12px;font-weight:650}td button{border:1px solid #bfd9d3;background:#eef8f5;color:var(--teal);border-radius:7px;padding:6px 9px;cursor:pointer;font-size:13px;font-weight:650}
+button.action{background:var(--teal);color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:650;cursor:pointer}button.secondary{background:white;border:1px solid #abc9c2;color:var(--teal);border-radius:8px;padding:9px 12px;font-size:14px;font-weight:650;cursor:pointer}
+td .scenario-button{display:block;width:100%;min-width:146px;text-align:right;padding:9px 10px}
+.scenario-total{display:block;font-size:15px;font-weight:750}
+.scenario-part{display:block;font-size:11px;font-weight:500;color:#405c56;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.divider{border:0;border-top:1px solid var(--line);margin:22px 0}.error{background:#fff0ed;color:#8d3428;padding:10px;border-radius:8px;font-size:14px;margin-top:12px}.muted{color:var(--muted);font-size:13px}.footer{margin:18px 0 0;color:var(--muted);font-size:12px}details{margin-top:16px;font-size:14px;color:var(--muted)}summary{cursor:pointer;font-weight:650}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.card{padding:18px}header{padding:24px 20px}}
+@media(max-width:460px){.fields{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:16px 12px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header><h1>Retirement Fund Calculator</h1><p>Estimate the fund you may need at retirement and how much to save each month.</p></header>
+<main>
+<div class="key"><span><i class="dot gold"></i>Enter your information</span><span><i class="dot teal"></i>Calculated results</span></div>
+<div class="layout">
+<section class="card">
+<h2>Your details</h2><p class="intro">Change any gold field to update the estimates instantly.</p>
+<div class="fields">
+<div class="field"><label for="sex">Gender for medical estimate</label><select id="sex"><option>Male</option><option>Female</option></select></div>
+<div class="field"><label for="age">Your current age</label><input id="age" type="number" min="18" max="75" step="1" value="35"><p class="help">Your age today, in years.</p></div>
+<div class="field wide"><label for="income">Monthly spending in retirement</label><input id="income" type="text" inputmode="numeric" value="$2,500"><p class="help">Enter the amount you would like to spend each month in today’s money.</p></div>
+<div class="field wide"><label for="plan">Medical coverage level</label><select id="plan"><option value="0">Basic</option><option value="1">Good</option><option value="2" selected>Better</option><option value="3">Best</option></select><p class="help">This selects a historical insurance premium table for the medical estimate.</p></div>
+<div class="field"><label for="inflation">Annual living cost inflation (%)</label><input id="inflation" type="number" min="1.5" max="8" step=".01" value="2.70"><p class="help">Expected yearly rise in everyday prices.</p></div>
+<div class="field"><label for="medInflation">Annual medical inflation (%)</label><input id="medInflation" type="number" min="3" max="10" step=".01" value="4.00"><p class="help">Expected yearly rise in medical costs.</p></div>
+<div class="field wide"><label for="retReturn">Investment return during retirement (%)</label><input id="retReturn" type="number" min="0" max="30" step=".01" value="4.50"><p class="help">Expected annual return on the fund after you retire.</p></div>
+<div class="field wide"><label for="life">Age to plan until</label><select id="life"><option>75</option><option>80</option><option selected>85</option><option>90</option><option>95</option><option>100</option></select><p class="help">Choose the age your retirement fund should last until.</p></div>
+</div>
+<div id="detailsError" class="error" role="alert" hidden></div>
+</section>
+<section class="card" aria-live="polite">
+<h2>Your estimates</h2><p id="scenario" class="intro"></p>
+<div class="result"><div class="eyebrow">Fund needed at retirement</div><strong id="fund">—</strong><div class="muted">Estimated amount to build up by your retirement age.</div></div>
+<div class="breakdown"><div class="line"><span>Living expenses fund</span><b id="living">—</b></div><div class="line"><span>Medical expenses fund</span><b id="medical">—</b></div></div>
+<details><summary>How are these estimates calculated?</summary><p>Living costs are adjusted for inflation and discounted using the expected return during retirement. Medical costs use the workbook’s age-based premium table and medical inflation. Monthly savings assume contributions at the beginning of each month and compound returns before retirement.</p></details>
+</section>
+</div>
+<section class="card section">
+<h2>Explore retirement fund estimates</h2><p class="intro">Each cell shows the total fund needed, followed by the living and medical fund amounts. Rows show retirement ages and columns show the age to plan until. Select a cell to use that age combination in your monthly savings plan below.</p>
+<div class="tablewrap"><table><thead id="gridHead"></thead><tbody id="gridBody"></tbody></table></div>
+</section>
+<div class="layout section" id="monthlyPlan">
+<section class="card">
+<h2>Monthly savings plan</h2><p class="intro">Choose your retirement age and set your fund target.</p>
+<div class="fields">
+<div class="field"><label for="retAge">Retirement age</label><select id="retAge"><option>50</option><option>55</option><option>60</option><option selected>65</option><option>70</option><option>75</option><option>80</option></select></div>
+<div class="field wide"><label for="target">Retirement fund target</label><input id="target" type="text" inputmode="numeric" value="$2,000,000"><p class="help">Enter the amount you want to have when you retire, or use the projected fund above.</p><div class="actions"><button class="secondary" id="useProjection" type="button">Use projected fund</button></div></div>
+<div class="field wide"><label for="savings">Current retirement savings</label><input id="savings" type="text" inputmode="numeric" value="$50,000"><p class="help">Include savings already set aside, such as EPF, ASNB and investments.</p></div>
+<div class="field wide"><label for="preReturn">Investment return before retirement (%)</label><input id="preReturn" type="number" min="0" max="30" step=".01" value="4.50"><p class="help">Expected average annual return while you build your fund.</p></div>
+</div>
+<div id="error" class="error" role="alert" hidden></div>
+<div class="actions"><button id="reset" class="secondary" type="button">Reset to defaults</button></div>
+</section>
+<section class="card" aria-live="polite">
+<h2>Your retirement contribution estimate</h2>
+<div class="result"><div class="eyebrow">Monthly retirement contribution needed</div><strong id="monthly">—</strong><div id="monthlyNote" class="muted">Based on your fund target and current savings.</div></div>
+<p class="help">Your monthly contribution can include cash savings, EPF contributions, ASNB contributions and other retirement investments.</p>
+<div class="breakdown"><div class="line"><span>Fund target used</span><b id="targetUsed">—</b></div><div class="line"><span>Years until retirement</span><b id="years">—</b></div></div>
+</section>
+</div>
+<p class="footer">Illustrative estimates based on the supplied workbook and its historical medical premium table. Actual costs and returns may differ. Values use the workbook’s $ notation. Your entries stay in this page’s memory.</p>
+</main>
+<script>
+const premiums=[[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[508,493,609,590,764,745,974,948],[508,493,609,590,764,745,974,948],[508,493,609,590,764,745,974,948],[508,493,609,590,764,745,974,948],[508,493,609,590,764,745,974,948],[506,491,566,549,709,691,867,877],[506,491,566,549,709,691,867,877],[506,491,566,549,709,691,867,877],[506,491,566,549,709,691,867,877],[506,491,566,549,709,691,867,877],[741,622,826,697,1039,879,1268,1118],[741,622,826,697,1039,879,1268,1118],[741,622,826,697,1039,879,1268,1118],[741,622,826,697,1039,879,1268,1118],[741,622,826,697,1039,879,1268,1118],[772,751,861,840,1078,1057,1318,1344],[772,751,861,840,1078,1057,1318,1344],[772,751,861,840,1078,1057,1318,1344],[772,751,861,840,1078,1057,1318,1344],[772,751,861,840,1078,1057,1318,1344],[773,752,862,840,1079,1058,1319,1345],[773,752,862,840,1079,1058,1319,1345],[773,752,862,840,1079,1058,1319,1345],[773,752,862,840,1079,1058,1319,1345],[773,752,862,840,1079,1058,1319,1345],[776,789,864,882,1080,1110,1320,1412],[776,789,864,882,1080,1110,1320,1412],[776,789,864,882,1080,1110,1320,1412],[776,789,864,882,1080,1110,1320,1412],[776,789,864,882,1080,1110,1320,1412],[814,886,905,991,1134,1247,1384,1587],[814,886,905,991,1134,1247,1384,1587],[814,886,905,991,1134,1247,1384,1587],[814,886,905,991,1134,1247,1384,1587],[814,886,905,991,1134,1247,1384,1587],[967,1043,1075,1163,1348,1463,1646,1862],[967,1043,1075,1163,1348,1463,1646,1862],[967,1043,1075,1163,1348,1463,1646,1862],[967,1043,1075,1163,1348,1463,1646,1862],[967,1043,1075,1163,1348,1463,1646,1862],[1133,1242,1258,1386,1577,1743,1925,2216],[1133,1242,1258,1386,1577,1743,1925,2216],[1133,1242,1258,1386,1577,1743,1925,2216],[1133,1242,1258,1386,1577,1743,1925,2216],[1133,1242,1258,1386,1577,1743,1925,2216],[1866,1540,2074,1718,2598,2160,3173,2746],[1866,1540,2074,1718,2598,2160,3173,2746],[1866,1540,2074,1718,2598,2160,3173,2746],[1866,1540,2074,1718,2598,2160,3173,2746],[1866,1540,2074,1718,2598,2160,3173,2746],[2243,1791,2494,1997,3122,2512,3811,3193],[2243,1791,2494,1997,3122,2512,3811,3193],[2243,1791,2494,1997,3122,2512,3811,3193],[2243,1791,2494,1997,3122,2512,3811,3193],[2243,1791,2494,1997,3122,2512,3811,3193],[3140,2561,3491,2856,4372,3589,5337,4564],[3140,2561,3491,2856,4372,3589,5337,4564],[3140,2561,3491,2856,4372,3589,5337,4564],[3140,2561,3491,2856,4372,3589,5337,4564],[3140,2561,3491,2856,4372,3589,5337,4564],[4401,3659,4892,4080,6125,5129,7475,6516],[4401,3659,4892,4080,6125,5129,7475,6516],[4401,3659,4892,4080,6125,5129,7475,6516],[4401,3659,4892,4080,6125,5129,7475,6516],[4401,3659,4892,4080,6125,5129,7475,6516],[6613,5497,7345,6128,9194,7697,11222,9780],[6613,5497,7345,6128,9194,7697,11222,9780],[6613,5497,7345,6128,9194,7697,11222,9780],[6613,5497,7345,6128,9194,7697,11222,9780],[6613,5497,7345,6128,9194,7697,11222,9780],[9927,8256,11025,9199,13798,11553,16838,14678],[9927,8256,11025,9199,13798,11553,16838,14678],[9927,8256,11025,9199,13798,11553,16838,14678],[9927,8256,11025,9199,13798,11553,16838,14678],[9927,8256,11025,9199,13798,11553,16838,14678],[12633,10606,14035,11788,17572,14764,21406,18755],[12633,10606,14035,11788,17572,14764,21406,18755],[12633,10606,14035,11788,17572,14764,21406,18755],[12633,10606,14035,11788,17572,14764,21406,18755],[12633,10606,14035,11788,17572,14764,21406,18755],[15871,13393,17306,14592,22027,18561,26372,23103],[15871,13393,17306,14592,22027,18561,26372,23103],[15871,13393,17306,14592,22027,18561,26372,23103],[15871,13393,17306,14592,22027,18561,26372,23103],[15871,13393,17306,14592,22027,18561,26372,23103],[19538,16572,21283,18017,27058,22864,31764,27886],[19538,16572,21283,18017,27058,22864,31764,27886],[19538,16572,21283,18017,27058,22864,31764,27886],[19538,16572,21283,18017,27058,22864,31764,27886],[19538,16572,21283,18017,27058,22864,31764,27886],[23986,20408,25653,21775,33186,28092,38213,33594],[23986,20408,25653,21775,33186,28092,38213,33594],[23986,20408,25653,21775,33186,28092,38213,33594],[23986,20408,25653,21775,33186,28092,38213,33594]];
+const $=id=>document.getElementById(id);
+const ids=['sex','age','income','plan','inflation','medInflation','retReturn','retAge','life','target','savings','preReturn'];
+const defaults=Object.fromEntries(ids.map(id=>[id,$(id).value]));
+for(const id of ['inflation','medInflation','retReturn','preReturn']){
+ $(id).addEventListener('blur',()=>{
+  const raw=$(id).value;
+  if(raw!==''&&Number.isFinite(Number(raw))){$(id).value=Number(raw).toFixed(2);update();}
+ });
+}
+const money=n=>Number.isFinite(n)?'$'+Math.round(n).toLocaleString('en-US'):'—';
+const currencyIds=['income','target','savings'];
+const dollars=n=>'$'+Math.round(n).toLocaleString('en-US');
+const number=id=>{
+ const raw=$(id).value.trim();
+ if(currencyIds.includes(id))return /^\$?[\d,]+$/.test(raw)?Number(raw.replace(/[$,]/g,'')):NaN;
+ return raw===''?NaN:Number(raw);
+};
+for(const id of currencyIds){
+ const el=$(id);let previous=el.value;
+ el.addEventListener('input',()=>{
+  const raw=el.value;
+  if(!/^[\d,$]*$/.test(raw)){el.value=previous;return;}
+  const pos=el.selectionStart??raw.length;
+  const digitsBefore=raw.slice(0,pos).replace(/\D/g,'').length;
+  const digits=raw.replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+  el.value=digits?'$'+digits.replace(/\B(?=(\d{3})+(?!\d))/g,','):'';
+  previous=el.value;
+  let caret=el.value.length,seen=0;
+  for(let i=0;i<el.value.length;i++){
+   if(/\d/.test(el.value[i]))seen++;
+   if(seen>=digitsBefore&&digitsBefore>0){caret=i+1;break;}
+  }
+  if(digitsBefore===0)caret=el.value?1:0;
+  el.setSelectionRange(caret,caret);
+ });
+ el.addEventListener('blur',()=>{const n=number(id);if(Number.isFinite(n)){el.value=dollars(n);previous=el.value;}});
+ el.addEventListener('currencyrefresh',()=>{previous=el.value;});
+}
+function read(){
+ return {sex:$('sex').value,age:number('age'),income:number('income'),plan:number('plan'),inflation:number('inflation')/100,medInflation:number('medInflation')/100,retReturn:number('retReturn')/100,retAge:number('retAge'),life:number('life'),target:number('target'),savings:number('savings'),preReturn:number('preReturn')/100};
+}
+function funds(v,ret,life){
+ if(life<=ret)return {living:0,medical:0,total:0};
+ const rate=Math.pow((1+v.retReturn)/(1+v.inflation),1/12)-1;
+ const months=(life-ret)*12;
+ const annuity=Math.abs(rate)<1e-12?months:-Math.expm1(-months*Math.log1p(rate))/rate*(1+rate);
+ const living=v.income*annuity*Math.pow(1+v.inflation,ret-v.age);
+ const column=v.plan*2+(v.sex==='Female'?1:0);
+ const ratio=(1+v.retReturn)/(1+v.medInflation);
+ let medical=0;
+ for(let age=ret;age<life;age++)medical+=premiums[age][column]*Math.pow(ratio,-(age-ret));
+ medical*=Math.pow(1+v.medInflation,ret-v.age);
+ return {living,medical,total:living+medical};
+}
+function monthly(v){
+ const n=(v.retAge-v.age)*12,r=Math.pow(1+v.preReturn,1/12)-1;
+ const gap=v.target-v.savings*Math.pow(1+v.preReturn,v.retAge-v.age);
+ return {amount:Math.abs(r)<1e-12?gap/n:gap*r/Math.expm1(n*Math.log1p(r))/(1+r),gap};
+}
+function validateProjection(v){
+ if(!Number.isInteger(v.age)||v.age<18||v.age>75)return 'Enter a whole current age between 18 and 75.';
+ if(v.age+5>v.retAge)return 'Choose a retirement age at least 5 years after your current age.';
+ if(v.life<=v.retAge)return 'Choose an age to plan until that is later than retirement age.';
+ if(!Number.isFinite(v.income)||v.income<500)return 'Enter monthly spending of at least $500.';
+ if(!(v.inflation>=.015&&v.inflation<=.08&&v.medInflation>=.03&&v.medInflation<=.10))return 'Enter living inflation from 1.5% to 8% and medical inflation from 3% to 10%.';
+ if(!(v.retReturn>=0&&v.retReturn<=.30))return 'Enter the return during retirement between 0% and 30%.';
+ return '';
+}
+function validateSavings(v){
+ if(!(v.preReturn>=0&&v.preReturn<=.30))return 'Enter the return before retirement between 0% and 30%.';
+ if(!(Number.isFinite(v.target)&&v.target>=0&&Number.isFinite(v.savings)&&v.savings>=0))return 'Enter nonnegative savings and fund target amounts.';
+ return '';
+}
+function grid(v){
+ const lives=[75,80,85,90,95,100];
+ $('gridHead').innerHTML='<tr><th>Retire at</th>'+lives.map(l=>'<th>Age '+l+'</th>').join('')+'</tr>';
+ const body=$('gridBody');body.replaceChildren();
+ for(const ret of [50,55,60,65,70,75,80]){
+  const tr=document.createElement('tr');const label=document.createElement('td');label.textContent=ret;tr.append(label);
+  for(const life of lives){
+   const td=document.createElement('td');
+   if(ret<v.age+5||life<=ret){td.textContent='—';}
+   else{
+    const f=funds(v,ret,life);
+    const b=document.createElement('button');b.type='button';b.className='scenario-button';
+    for(const [cls,txt] of [['scenario-total',money(f.total)],['scenario-part','Living: '+money(f.living)],['scenario-part','Medical: '+money(f.medical)]]){
+     const span=document.createElement('span');span.className=cls;span.textContent=txt;b.append(span);
+    }
+    b.setAttribute('aria-label','Select retirement age '+ret+', plan until '+life+'. Total '+money(f.total)+', living '+money(f.living)+', medical '+money(f.medical));
+    b.addEventListener('click',()=>{
+     $('retAge').value=String(ret);$('life').value=String(life);update();$('monthlyPlan').scrollIntoView({behavior:'smooth',block:'start'});
+    });td.append(b);
+   }tr.append(td);
+  }body.append(tr);
+ }
+}
+function update(){
+ const v=read(),baseErr=validateProjection(v),err=validateSavings(v);
+ $('detailsError').hidden=!baseErr;$('detailsError').textContent=baseErr;
+ $('error').hidden=!err;$('error').textContent=err;$('useProjection').disabled=!!baseErr;
+ if(baseErr){for(const id of ['fund','living','medical','monthly','targetUsed','years'])$(id).textContent='—';$('scenario').textContent='Update your entries to see the estimates.';$('monthlyNote').textContent='Estimates will update once your details are valid.';$('gridBody').replaceChildren();return;}
+ const f=funds(v,v.retAge,v.life);
+ $('scenario').textContent='Retire at '+v.retAge+' · Plan until age '+v.life;
+ $('fund').textContent=money(f.total);$('living').textContent=money(f.living);$('medical').textContent=money(f.medical);
+ grid(v);
+ if(err){for(const id of ['monthly','targetUsed','years'])$(id).textContent='—';$('monthlyNote').textContent='Check your savings plan entries.';return;}
+ const m=monthly(v);
+ $('monthly').textContent=money(Math.max(0,m.amount));$('targetUsed').textContent=money(v.target);$('years').textContent=v.retAge-v.age;
+ $('monthlyNote').textContent=m.gap<=0?'Your current savings are projected to meet or exceed your target.':'Estimated monthly contribution from now until retirement.';
+}
+for(const id of ids)$(id).addEventListener('input',update);
+$('useProjection').addEventListener('click',()=>{const v=read();if(validateProjection(v))return;$('target').value=dollars(funds(v,v.retAge,v.life).total);$('target').dispatchEvent(new Event('currencyrefresh'));update();});
+$('reset').addEventListener('click',()=>{for(const id of ids)$(id).value=defaults[id];for(const id of currencyIds)$(id).dispatchEvent(new Event('currencyrefresh'));update();});
+update();
+</script>
+</body>
+</html>
