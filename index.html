@@ -25,17 +25,19 @@ td .scenario-button{display:block;width:100%;min-width:146px;text-align:right;pa
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.divider{border:0;border-top:1px solid var(--line);margin:22px 0}.error{background:#fff0ed;color:#8d3428;padding:10px;border-radius:8px;font-size:14px;margin-top:12px}.muted{color:var(--muted);font-size:13px}.footer{margin:18px 0 0;color:var(--muted);font-size:12px}details{margin-top:16px;font-size:14px;color:var(--muted)}summary{cursor:pointer;font-weight:650}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.card{padding:18px}header{padding:24px 20px}}
 @media(max-width:460px){.fields{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:16px 12px}.card{padding:15px}}
+.language{display:inline-block;color:inherit;border:1px solid #a8c7c0;border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px;margin-bottom:12px}.language:hover{text-decoration:underline}
+.language-switch{display:flex;gap:6px;margin-bottom:14px}.language-switch button{border:1px solid #a8c7c0;background:transparent;color:white;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}.language-switch button[aria-pressed="true"]{background:#e4f3ef;color:#203d46;font-weight:700}.language-switch button:focus-visible{outline:3px solid #f5c568;outline-offset:2px}
 </style>
 </head>
 <body>
-<header><h1>Retirement Fund Calculator</h1><p>Estimate the fund you may need at retirement and how much to save each month.</p></header>
+<header><div class="language-switch" data-language-controls aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="zh" aria-pressed="false">简体中文</button></div><h1>Retirement Fund Calculator</h1><p>Estimate the fund you may need at retirement and how much to save each month.</p></header>
 <main>
 <div class="key"><span><i class="dot gold"></i>Enter your information</span><span><i class="dot teal"></i>Calculated results</span></div>
 <div class="layout">
 <section class="card">
 <h2>Your details</h2><p class="intro">Change any gold field to update the estimates instantly.</p>
 <div class="fields">
-<div class="field"><label for="sex">Gender</label><select id="sex"><option>Male</option><option>Female</option></select></div>
+<div class="field"><label for="sex">Gender</label><select id="sex"><option value="Male">Male</option><option value="Female">Female</option></select></div>
 <div class="field"><label for="age">Your current age</label><input id="age" type="number" min="18" max="75" step="1" value="35"><p class="help">Your age today, in years.</p></div>
 <div class="field wide"><label for="income">Monthly spending in retirement</label><input id="income" type="text" inputmode="numeric" value="$2,500"><p class="help">Enter the amount you would like to spend each month in today’s money.</p></div>
 <div class="field wide"><label for="plan">Medical coverage level</label><select id="plan"><option value="0">Basic</option><option value="1">Good</option><option value="2" selected>Better</option><option value="3">Best</option></select><p class="help">These estimates use market insurance premiums as a guide. If you plan to pay for medical expenses yourself, you can use them as a rough guide to how much to set aside.</p></div>
@@ -81,6 +83,35 @@ td .scenario-button{display:block;width:100%;min-width:146px;text-align:right;pa
 <script>
 const premiums=[[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[658,631,788,758,992,957,1266,1220],[508,493,609,590,764,745,974,948],[508,493,609,590,764,745,974,948],[508,493,609,590,764,745,974,948],[508,493,609,590,764,745,974,948],[508,493,609,590,764,745,974,948],[506,491,566,549,709,691,867,877],[506,491,566,549,709,691,867,877],[506,491,566,549,709,691,867,877],[506,491,566,549,709,691,867,877],[506,491,566,549,709,691,867,877],[741,622,826,697,1039,879,1268,1118],[741,622,826,697,1039,879,1268,1118],[741,622,826,697,1039,879,1268,1118],[741,622,826,697,1039,879,1268,1118],[741,622,826,697,1039,879,1268,1118],[772,751,861,840,1078,1057,1318,1344],[772,751,861,840,1078,1057,1318,1344],[772,751,861,840,1078,1057,1318,1344],[772,751,861,840,1078,1057,1318,1344],[772,751,861,840,1078,1057,1318,1344],[773,752,862,840,1079,1058,1319,1345],[773,752,862,840,1079,1058,1319,1345],[773,752,862,840,1079,1058,1319,1345],[773,752,862,840,1079,1058,1319,1345],[773,752,862,840,1079,1058,1319,1345],[776,789,864,882,1080,1110,1320,1412],[776,789,864,882,1080,1110,1320,1412],[776,789,864,882,1080,1110,1320,1412],[776,789,864,882,1080,1110,1320,1412],[776,789,864,882,1080,1110,1320,1412],[814,886,905,991,1134,1247,1384,1587],[814,886,905,991,1134,1247,1384,1587],[814,886,905,991,1134,1247,1384,1587],[814,886,905,991,1134,1247,1384,1587],[814,886,905,991,1134,1247,1384,1587],[967,1043,1075,1163,1348,1463,1646,1862],[967,1043,1075,1163,1348,1463,1646,1862],[967,1043,1075,1163,1348,1463,1646,1862],[967,1043,1075,1163,1348,1463,1646,1862],[967,1043,1075,1163,1348,1463,1646,1862],[1133,1242,1258,1386,1577,1743,1925,2216],[1133,1242,1258,1386,1577,1743,1925,2216],[1133,1242,1258,1386,1577,1743,1925,2216],[1133,1242,1258,1386,1577,1743,1925,2216],[1133,1242,1258,1386,1577,1743,1925,2216],[1866,1540,2074,1718,2598,2160,3173,2746],[1866,1540,2074,1718,2598,2160,3173,2746],[1866,1540,2074,1718,2598,2160,3173,2746],[1866,1540,2074,1718,2598,2160,3173,2746],[1866,1540,2074,1718,2598,2160,3173,2746],[2243,1791,2494,1997,3122,2512,3811,3193],[2243,1791,2494,1997,3122,2512,3811,3193],[2243,1791,2494,1997,3122,2512,3811,3193],[2243,1791,2494,1997,3122,2512,3811,3193],[2243,1791,2494,1997,3122,2512,3811,3193],[3140,2561,3491,2856,4372,3589,5337,4564],[3140,2561,3491,2856,4372,3589,5337,4564],[3140,2561,3491,2856,4372,3589,5337,4564],[3140,2561,3491,2856,4372,3589,5337,4564],[3140,2561,3491,2856,4372,3589,5337,4564],[4401,3659,4892,4080,6125,5129,7475,6516],[4401,3659,4892,4080,6125,5129,7475,6516],[4401,3659,4892,4080,6125,5129,7475,6516],[4401,3659,4892,4080,6125,5129,7475,6516],[4401,3659,4892,4080,6125,5129,7475,6516],[6613,5497,7345,6128,9194,7697,11222,9780],[6613,5497,7345,6128,9194,7697,11222,9780],[6613,5497,7345,6128,9194,7697,11222,9780],[6613,5497,7345,6128,9194,7697,11222,9780],[6613,5497,7345,6128,9194,7697,11222,9780],[9927,8256,11025,9199,13798,11553,16838,14678],[9927,8256,11025,9199,13798,11553,16838,14678],[9927,8256,11025,9199,13798,11553,16838,14678],[9927,8256,11025,9199,13798,11553,16838,14678],[9927,8256,11025,9199,13798,11553,16838,14678],[12633,10606,14035,11788,17572,14764,21406,18755],[12633,10606,14035,11788,17572,14764,21406,18755],[12633,10606,14035,11788,17572,14764,21406,18755],[12633,10606,14035,11788,17572,14764,21406,18755],[12633,10606,14035,11788,17572,14764,21406,18755],[15871,13393,17306,14592,22027,18561,26372,23103],[15871,13393,17306,14592,22027,18561,26372,23103],[15871,13393,17306,14592,22027,18561,26372,23103],[15871,13393,17306,14592,22027,18561,26372,23103],[15871,13393,17306,14592,22027,18561,26372,23103],[19538,16572,21283,18017,27058,22864,31764,27886],[19538,16572,21283,18017,27058,22864,31764,27886],[19538,16572,21283,18017,27058,22864,31764,27886],[19538,16572,21283,18017,27058,22864,31764,27886],[19538,16572,21283,18017,27058,22864,31764,27886],[23986,20408,25653,21775,33186,28092,38213,33594],[23986,20408,25653,21775,33186,28092,38213,33594],[23986,20408,25653,21775,33186,28092,38213,33594],[23986,20408,25653,21775,33186,28092,38213,33594]];
 const $=id=>document.getElementById(id);
+
+const translationsZh={"Retirement Fund Calculator":"退休基金计算器","Estimate the fund you may need at retirement and how much to save each month.":"估算退休时需要准备的基金，以及每月需要投入的金额。","Enter your information":"填写资料","Calculated results":"计算结果","Your details":"您的资料","Change any gold field to update the estimates instantly.":"修改任何金色栏位，估算结果将即时更新。","Gender":"性别","Male":"男性","Female":"女性","Your current age":"您目前的年龄","Your age today, in years.":"请填写您目前的周岁年龄。","Monthly spending in retirement":"退休后每月生活开支","Enter the amount you would like to spend each month in today’s money.":"请按今天的物价，填写您希望退休后每月用于生活的金额。","Medical coverage level":"医疗保障等级","Basic":"基础","Good":"良好","Better":"进阶","Best":"最高","These estimates use market insurance premiums as a guide. If you plan to pay for medical expenses yourself, you can use them as a rough guide to how much to set aside.":"本估算以市场保险保费为参考。如果您计划自行支付医疗费用，可用这些保费粗略估计需要预留的金额。","Annual living cost inflation (%)":"每年生活开支通胀率（%）","Expected yearly rise in everyday prices.":"预计日常生活物价每年上涨的幅度。","Annual medical inflation (%)":"每年医疗通胀率（%）","Expected yearly rise in medical costs.":"预计医疗费用每年上涨的幅度。","Investment return during retirement (%)":"退休期间投资回报率（%）","Expected annual return on the fund after you retire.":"预计退休后基金每年的投资回报率。","Retirement age":"退休年龄","Age to plan until":"计划保障至几岁","Choose the age you want your fund to last until. You may want to plan beyond your expected life expectancy.":"请选择希望基金维持到的年龄。您也可以考虑规划至预期寿命之后。","Your estimates":"您的估算结果","Fund needed at retirement":"退休时所需基金","Estimated amount to build up by your retirement age.":"预计在退休年龄前需要累积的金额。","Living expenses fund":"生活开支基金","Medical expenses fund":"医疗开支基金","How are these estimates calculated?":"这些金额如何计算？","Living costs are adjusted for inflation and discounted using the expected return during retirement. Medical costs are estimated using age-based market insurance premiums and medical inflation. Monthly savings assume contributions at the beginning of each month and compound returns before retirement.":"生活开支按通胀调整，并以退休期间的预计投资回报率折算。医疗开支以不同年龄的市场保险保费及医疗通胀率估算。每月储蓄假设在月初投入，并在退休前按复利增长。","Explore retirement fund estimates":"比较退休基金估算","Each cell shows the total fund needed, followed by the living and medical fund amounts. Rows show retirement ages and columns show the age to plan until. Select a cell to use that age combination in your monthly savings plan below.":"每格先显示所需基金总额，再列出生活和医疗基金。各行代表退休年龄，各列代表计划保障至几岁。选择一格，即可将该年龄组合用于下方的每月储蓄计划。","Monthly savings plan":"每月储蓄计划","Set your fund target and estimate the monthly contributions needed for your chosen retirement age.":"设定基金目标，估算在您选择的退休年龄前每月需要投入的金额。","Retirement fund target":"退休基金目标","Enter the amount you want to have when you retire, or use the projected fund above.":"请输入您希望退休时拥有的金额，或采用上方估算的基金总额。","Use projected fund":"采用估算基金","Current retirement savings":"目前的退休储蓄","Include savings already set aside, such as EPF, ASNB and investments.":"请计入已为退休预留的储蓄，例如公积金（EPF）、ASNB 和其他投资。","Investment return before retirement (%)":"退休前投资回报率（%）","Expected average annual return while you build your fund.":"预计累积退休基金期间的平均年度回报率。","Reset to defaults":"恢复默认值","Your retirement contribution estimate":"您的退休储蓄估算","Monthly retirement contribution needed":"每月所需退休投入","Based on your fund target and current savings.":"根据您的基金目标和目前储蓄计算。","Your monthly contribution can include cash savings, EPF contributions, ASNB contributions and other retirement investments.":"每月投入可包括现金储蓄、EPF 缴纳额、ASNB 投资及其他退休投资。","Fund target used":"采用的基金目标","Years until retirement":"距离退休的年数","These illustrative estimates use the assumptions shown, including age-based market insurance premiums. Actual costs and investment returns may vary. All amounts are shown in $. Your entries stay in this page’s memory.":"本示例根据所示假设估算，包括按年龄划分的市场保险保费。实际费用和投资回报可能有所不同。所有金额均以 $ 显示。您填写的资料仅保留在本页面的内存中。","Retire at":"退休年龄","Age ":"年龄 ","Living: ":"生活：","Medical: ":"医疗：","Enter a whole current age between 18 and 75.":"请输入 18 至 75 之间的整数年龄。","Choose a retirement age at least 5 years after your current age.":"退休年龄必须至少比目前年龄大 5 岁。","Choose an age to plan until that is later than retirement age.":"计划保障的年龄必须大于退休年龄。","Enter monthly spending of at least $500.":"请输入至少 $500 的每月生活开支。","Enter living inflation from 1.5% to 8% and medical inflation from 3% to 10%.":"生活通胀率须介于 1.5% 至 8%，医疗通胀率须介于 3% 至 10%。","Enter the return during retirement between 0% and 30%.":"退休期间的投资回报率须介于 0% 至 30%。","Enter the return before retirement between 0% and 30%.":"退休前的投资回报率须介于 0% 至 30%。","Enter nonnegative savings and fund target amounts.":"请输入大于或等于零的储蓄及基金目标金额。","Update your entries to see the estimates.":"请更新资料以查看估算。","Estimates will update once your details are valid.":"资料有效后将更新估算。","Check your savings plan entries.":"请检查储蓄计划资料。","Your current savings are projected to meet or exceed your target.":"预计目前的储蓄增长后可达到或超过目标。","Estimated monthly contribution from now until retirement.":"预计从现在至退休每月需要投入的金额。"};
+let currentLanguage='en';
+const t=s=>currentLanguage==='zh'?(translationsZh[s]??s):s;
+const originalTextNodes=[];
+function collectLanguageText(){
+ for(const root of [document.querySelector('header'),document.querySelector('main')]){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+  while(node=walker.nextNode()){
+   if(node.parentElement.closest('[data-language-controls],script,style')||!node.nodeValue.trim())continue;
+   originalTextNodes.push([node,node.nodeValue]);
+  }
+ }
+}
+function setLanguage(language){
+ currentLanguage=language;
+ document.documentElement.lang=language==='zh'?'zh-Hans':'en';
+ document.title=t('Retirement Fund Calculator');
+ for(const [node,original] of originalTextNodes){
+  node.nodeValue=currentLanguage==='zh'?(translationsZh[original]??original):original;
+ }
+ for(const button of document.querySelectorAll('[data-lang]')){
+  button.setAttribute('aria-pressed',String(button.dataset.lang===language));
+ }
+ document.querySelector('[data-language-controls]').setAttribute('aria-label',language==='zh'?'语言':'Language');
+ update();
+}
+
 const ids=['sex','age','income','plan','inflation','medInflation','retReturn','retAge','life','target','savings','preReturn'];
 const defaults=Object.fromEntries(ids.map(id=>[id,$(id).value]));
 for(const id of ['inflation','medInflation','retReturn','preReturn']){
@@ -140,22 +171,22 @@ function monthly(v){
  return {amount:Math.abs(r)<1e-12?gap/n:gap*r/Math.expm1(n*Math.log1p(r))/(1+r),gap};
 }
 function validateProjection(v){
- if(!Number.isInteger(v.age)||v.age<18||v.age>75)return 'Enter a whole current age between 18 and 75.';
- if(v.age+5>v.retAge)return 'Choose a retirement age at least 5 years after your current age.';
- if(v.life<=v.retAge)return 'Choose an age to plan until that is later than retirement age.';
- if(!Number.isFinite(v.income)||v.income<500)return 'Enter monthly spending of at least $500.';
- if(!(v.inflation>=.015&&v.inflation<=.08&&v.medInflation>=.03&&v.medInflation<=.10))return 'Enter living inflation from 1.5% to 8% and medical inflation from 3% to 10%.';
- if(!(v.retReturn>=0&&v.retReturn<=.30))return 'Enter the return during retirement between 0% and 30%.';
+ if(!Number.isInteger(v.age)||v.age<18||v.age>75)return t('Enter a whole current age between 18 and 75.');
+ if(v.age+5>v.retAge)return t('Choose a retirement age at least 5 years after your current age.');
+ if(v.life<=v.retAge)return t('Choose an age to plan until that is later than retirement age.');
+ if(!Number.isFinite(v.income)||v.income<500)return t('Enter monthly spending of at least $500.');
+ if(!(v.inflation>=.015&&v.inflation<=.08&&v.medInflation>=.03&&v.medInflation<=.10))return t('Enter living inflation from 1.5% to 8% and medical inflation from 3% to 10%.');
+ if(!(v.retReturn>=0&&v.retReturn<=.30))return t('Enter the return during retirement between 0% and 30%.');
  return '';
 }
 function validateSavings(v){
- if(!(v.preReturn>=0&&v.preReturn<=.30))return 'Enter the return before retirement between 0% and 30%.';
- if(!(Number.isFinite(v.target)&&v.target>=0&&Number.isFinite(v.savings)&&v.savings>=0))return 'Enter nonnegative savings and fund target amounts.';
+ if(!(v.preReturn>=0&&v.preReturn<=.30))return t('Enter the return before retirement between 0% and 30%.');
+ if(!(Number.isFinite(v.target)&&v.target>=0&&Number.isFinite(v.savings)&&v.savings>=0))return t('Enter nonnegative savings and fund target amounts.');
  return '';
 }
 function grid(v){
  const lives=[75,80,85,90,95,100];
- $('gridHead').innerHTML='<tr><th>Retire at</th>'+lives.map(l=>'<th>Age '+l+'</th>').join('')+'</tr>';
+ $('gridHead').innerHTML='<tr><th>'+t('Retire at')+'</th>'+lives.map(l=>'<th>'+t('Age ') +l+'</th>').join('')+'</tr>';
  const body=$('gridBody');body.replaceChildren();
  for(const ret of [50,55,60,65,70,75,80]){
   const tr=document.createElement('tr');const label=document.createElement('td');label.textContent=ret;tr.append(label);
@@ -165,10 +196,10 @@ function grid(v){
    else{
     const f=funds(v,ret,life);
     const b=document.createElement('button');b.type='button';b.className='scenario-button';
-    for(const [cls,txt] of [['scenario-total',money(f.total)],['scenario-part','Living: '+money(f.living)],['scenario-part','Medical: '+money(f.medical)]]){
+    for(const [cls,txt] of [['scenario-total',money(f.total)],['scenario-part',t('Living: ')+money(f.living)],['scenario-part',t('Medical: ')+money(f.medical)]]){
      const span=document.createElement('span');span.className=cls;span.textContent=txt;b.append(span);
     }
-    b.setAttribute('aria-label','Select retirement age '+ret+', plan until '+life+'. Total '+money(f.total)+', living '+money(f.living)+', medical '+money(f.medical));
+    b.setAttribute('aria-label',(currentLanguage==='zh'?'选择退休年龄 '+ret+'，计划至 '+life+'。总额 '+money(f.total)+'，生活 '+money(f.living)+'，医疗 '+money(f.medical):'Select retirement age '+ret+', plan until '+life+'. Total '+money(f.total)+', living '+money(f.living)+', medical '+money(f.medical)));
     b.addEventListener('click',()=>{
      $('retAge').value=String(ret);$('life').value=String(life);update();$('monthlyPlan').scrollIntoView({behavior:'smooth',block:'start'});
     });td.append(b);
@@ -180,19 +211,21 @@ function update(){
  const v=read(),baseErr=validateProjection(v),err=validateSavings(v);
  $('detailsError').hidden=!baseErr;$('detailsError').textContent=baseErr;
  $('error').hidden=!err;$('error').textContent=err;$('useProjection').disabled=!!baseErr;
- if(baseErr){for(const id of ['fund','living','medical','monthly','targetUsed','years'])$(id).textContent='—';$('scenario').textContent='Update your entries to see the estimates.';$('monthlyNote').textContent='Estimates will update once your details are valid.';$('gridBody').replaceChildren();return;}
+ if(baseErr){for(const id of ['fund','living','medical','monthly','targetUsed','years'])$(id).textContent='—';$('scenario').textContent=t('Update your entries to see the estimates.');$('monthlyNote').textContent=t('Estimates will update once your details are valid.');$('gridBody').replaceChildren();return;}
  const f=funds(v,v.retAge,v.life);
- $('scenario').textContent='Retire at '+v.retAge+' · Plan until age '+v.life;
+ $('scenario').textContent=currentLanguage==='zh'?'退休年龄 '+v.retAge+' · 计划至 '+v.life+' 岁':'Retire at '+v.retAge+' · Plan until age '+v.life;
  $('fund').textContent=money(f.total);$('living').textContent=money(f.living);$('medical').textContent=money(f.medical);
  grid(v);
- if(err){for(const id of ['monthly','targetUsed','years'])$(id).textContent='—';$('monthlyNote').textContent='Check your savings plan entries.';return;}
+ if(err){for(const id of ['monthly','targetUsed','years'])$(id).textContent='—';$('monthlyNote').textContent=t('Check your savings plan entries.');return;}
  const m=monthly(v);
  $('monthly').textContent=money(Math.max(0,m.amount));$('targetUsed').textContent=money(v.target);$('years').textContent=v.retAge-v.age;
- $('monthlyNote').textContent=m.gap<=0?'Your current savings are projected to meet or exceed your target.':'Estimated monthly contribution from now until retirement.';
+ $('monthlyNote').textContent=m.gap<=0?t('Your current savings are projected to meet or exceed your target.'):t('Estimated monthly contribution from now until retirement.');
 }
 for(const id of ids)$(id).addEventListener('input',update);
 $('useProjection').addEventListener('click',()=>{const v=read();if(validateProjection(v))return;$('target').value=dollars(funds(v,v.retAge,v.life).total);$('target').dispatchEvent(new Event('currencyrefresh'));update();});
 $('reset').addEventListener('click',()=>{for(const id of ids)$(id).value=defaults[id];for(const id of currencyIds)$(id).dispatchEvent(new Event('currencyrefresh'));update();});
+collectLanguageText();
+for(const button of document.querySelectorAll('[data-lang]'))button.addEventListener('click',()=>setLanguage(button.dataset.lang));
 update();
 </script>
 </body>
